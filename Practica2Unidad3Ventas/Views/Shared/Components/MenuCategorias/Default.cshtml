@@ -1,0 +1,21 @@
+﻿
+@*
+   
+*@
+@model List<Practica2Unidad3Ventas.ViewModels.CategoriaViewModels>
+
+@{
+}
+<h3>Categorías</h3>
+<ul>
+    @foreach (var item in Model)
+    {
+
+      <li class="list-group-item">
+          <a asp-controller="Catalogo" asp-action="Index" asp-route-Id="@item.Idcategoria">
+            @item.Nombre
+            </a>
+      </li>
+
+    }
+</ul>

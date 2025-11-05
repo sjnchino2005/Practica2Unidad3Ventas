@@ -1,0 +1,25 @@
+﻿@model IEnumerable<Practica2Unidad3Ventas.ViewModels.ProductoViewModel>
+
+<div class="card shadow mb-4">
+    <div class="card-header py-3">
+        <h6 class="m-0 font-weight-bold text-warning">⭐ 10 Productos Más Vendidos (Este Mes)</h6>
+    </div>
+    <div class="card-body">
+        @if (Model.Any())
+        {
+            <ul class="list-group list-group-flush">
+                @foreach (var item in Model)
+                {
+                    <li class="list-group-item d-flex justify-content-between align-items-center">
+                        @item.NombreProducto
+                        <span class="badge badge-warning badge-pill">@item.CantidadVendida vendidos</span>
+                    </li>
+                }
+            </ul>
+        }
+        else
+        {
+            <p>No se encontraron productos vendidos este mes.</p>
+        }
+    </div>
+</div>

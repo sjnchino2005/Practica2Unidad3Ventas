@@ -1,0 +1,18 @@
+﻿@model Practica2Unidad3Ventas.ViewModels.ArticuloViewModels
+
+@if (ViewData["Mensaje"] != null)
+{
+  <div class="text-success">
+        @ViewData["Mensaje"]
+  </div>   
+}
+
+@Model.Nombre
+
+<form method="post" asp-action="Details">
+    <input type="hidden" name="ArticuloID" id="ArticuloID" value="@Model.Idarticulo" />
+    <input type="number" name="Cantidad" id="Cantidad" placeholder="Ingrese su cantidad"/>
+    <input type="submit" name="btnComprar" value="Comprar" />
+</form>
+
+    

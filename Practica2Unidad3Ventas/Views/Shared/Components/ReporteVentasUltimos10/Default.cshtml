@@ -1,0 +1,31 @@
+﻿@using Practica2Unidad3Ventas.ViewModels
+@model List<ReporteVentasUltimos10ViewModel>
+
+
+@{
+}
+
+<h3>10 Ultimas Ventas</h3>
+
+<table>
+    <thead>
+        <tr>
+            <th>Hora</th>
+            <th>Total</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var item in Model)
+        {
+            <tr>
+                <td>@item.FechaHora.ToString("T")</td>
+                <td>@item.Total.ToString("C")</td>
+            </tr>
+        }
+        <tr>
+            <td></td>
+            <td></td>
+        </tr>
+    </tbody>
+</table>
+

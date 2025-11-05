@@ -1,0 +1,75 @@
+﻿@model Practica2Unidad3Ventas.Models.Ventum
+
+@{
+    ViewData["Title"] = "Edit";
+    Layout = "~/Views/Shared/_LayoutAdmin.cshtml";
+}
+
+<h1>Edit</h1>
+
+<h4>Ventum</h4>
+<hr />
+<div class="row">
+    <div class="col-md-4">
+        <form asp-action="Edit">
+            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+            <input type="hidden" asp-for="Idventa" />
+            <div class="form-group">
+                <label asp-for="Idcliente" class="control-label"></label>
+                <select asp-for="Idcliente" class="form-control" asp-items="ViewBag.Idcliente"></select>
+                <span asp-validation-for="Idcliente" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="Idusuario" class="control-label"></label>
+                <input asp-for="Idusuario" class="form-control" />
+                <span asp-validation-for="Idusuario" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="TipoComprobante" class="control-label"></label>
+                <input asp-for="TipoComprobante" class="form-control" />
+                <span asp-validation-for="TipoComprobante" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="SerieComprobante" class="control-label"></label>
+                <input asp-for="SerieComprobante" class="form-control" />
+                <span asp-validation-for="SerieComprobante" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="NumComprobante" class="control-label"></label>
+                <input asp-for="NumComprobante" class="form-control" />
+                <span asp-validation-for="NumComprobante" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="FechaHora" class="control-label"></label>
+                <input asp-for="FechaHora" class="form-control" />
+                <span asp-validation-for="FechaHora" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="Impuesto" class="control-label"></label>
+                <input asp-for="Impuesto" class="form-control" />
+                <span asp-validation-for="Impuesto" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="Total" class="control-label"></label>
+                <input asp-for="Total" class="form-control" />
+                <span asp-validation-for="Total" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="Estado" class="control-label"></label>
+                <input asp-for="Estado" class="form-control" />
+                <span asp-validation-for="Estado" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <input type="submit" value="Save" class="btn btn-primary" />
+            </div>
+        </form>
+    </div>
+</div>
+
+<div>
+    <a asp-action="Index">Back to List</a>
+</div>
+
+@section Scripts {
+    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+}
